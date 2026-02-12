@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<title>Explainability | XHED</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/main.css">
+
+<style>
+.explain-box{
+    max-width:1000px;
+    margin:auto;
+    text-align:center;
+}
+
+.explain-img{
+    width:100%;
+    max-width:850px;
+    margin-top:25px;
+    border-radius:12px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+</style>
+
+</head>
+
+
+<body>
+
+
+<header class="top-nav">
+
+<div class="nav-left">
+<i class="ri-heart-pulse-fill"></i>
+<span>XHED SCNet</span>
+</div>
+
+<nav class="nav-right">
+<a href="/">Home</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/explain" class="active">Explain</a>
+</nav>
+
+</header>
+
+
+<section class="section-main">
+
+<div class="explain-box">
+
+<h2>
+<i class="ri-brain-line"></i>
+Model Explainability
+</h2>
+
+<p>
+This visualization shows how different image features
+influenced the final prediction using SHAP analysis.
+</p>
+
+<p>
+Red regions increase malignancy prediction,
+Blue regions reduce malignancy probability.
+</p>
+
+<img src="/static/results/shap.png" class="explain-img">
+
+
+<div class="action-buttons" style="margin-top:30px">
+
+<a href="/dashboard">⬅ Back to Dashboard</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<footer class="simple-footer">
+© 2026 | XHED SCNet
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Dashboard | XHED SCNet</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/main.css">
+
+<style>
+
+/* ============================= */
+/* PREMIUM DASHBOARD DESIGN     */
+/* ============================= */
+
+.dashboard-section{
+    padding:60px 80px;
+}
+
+/* ---------- HERO PANEL ---------- */
+
+.hero-diagnosis{
+    background:linear-gradient(135deg, rgba(29,161,242,0.08), rgba(29,161,242,0.03));
+    padding:40px;
+    border-radius:22px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.05);
+    margin-bottom:50px;
+}
+
+.hero-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+
+.diagnosis-label{
+    font-size:14px;
+    opacity:0.7;
+}
+
+.diagnosis-result{
+    font-size:38px;
+    font-weight:700;
+    letter-spacing:0.5px;
+}
+
+.status-pill{
+    padding:6px 14px;
+    border-radius:30px;
+    font-size:13px;
+    background:#e6f4ff;
+    color:#1da1f2;
+    font-weight:500;
+    display:flex;
+    align-items:center;
+    gap:5px;
+}
+
+.confidence-wrapper{
+    margin-top:25px;
+}
+
+.conf-label{
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+.conf-bar{
+    height:14px;
+    background:rgba(0,0,0,0.08);
+    border-radius:50px;
+    overflow:hidden;
+}
+
+.conf-fill{
+    height:100%;
+    background:linear-gradient(90deg,#1da1f2,#0d8ae6);
+    border-radius:50px;
+    transition:width 0.6s ease;
+}
+
+/* ---------- MAIN GRID ---------- */
+
+.main-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:45px;
+    margin-bottom:60px;
+}
+
+.image-panel{
+    background:#fff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.image-panel img{
+    width:100%;
+    border-radius:18px;
+}
+
+.image-panel h3{
+    margin-bottom:15px;
+}
+
+.info-panel{
+    background:#fff;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+.info-panel h3{
+    margin-bottom:20px;
+}
+
+.info-grid{
+    display:grid;
+    gap:14px;
+}
+
+.info-item{
+    display:flex;
+    justify-content:space-between;
+    padding-bottom:10px;
+    border-bottom:1px solid rgba(0,0,0,0.06);
+    font-size:14px;
+}
+
+/* ---------- FEATURE SECTION ---------- */
+
+.features-section{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:25px;
+    margin-bottom:50px;
+}
+
+.feature-card{
+    background:#fff;
+    padding:22px;
+    border-radius:18px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.04);
+    transition:0.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(29,161,242,0.15);
+}
+
+.feature-card i{
+    font-size:22px;
+    color:#1da1f2;
+    margin-bottom:10px;
+    display:block;
+}
+
+/* ---------- ACTION SECTION ---------- */
+
+.action-panel{
+    text-align:center;
+}
+
+.action-panel a{
+    margin:10px;
+    padding:14px 28px;
+    font-size:14px;
+    border-radius:10px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width:1000px){
+    .main-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="top-nav">
+<div class="nav-left">
+<i class="ri-heart-pulse-fill"></i>
+<span>XHED SCNet</span>
+</div>
+
+<nav class="nav-right">
+<a href="/">Home</a>
+<a href="/diagnose">Diagnose</a>
+</nav>
+</header>
+
+<section class="dashboard-section">
+
+<!-- HERO DIAGNOSIS -->
+<div class="hero-diagnosis">
+
+<div class="hero-top">
+<div>
+<div class="diagnosis-label">Final Diagnosis</div>
+<div class="diagnosis-result">{{ result }}</div>
+</div>
+
+<div class="status-pill">
+<i class="ri-checkbox-circle-line"></i> Completed
+</div>
+</div>
+
+<div class="confidence-wrapper">
+<div class="conf-label">Model Confidence — {{ confidence }}%</div>
+<div class="conf-bar">
+<div class="conf-fill" data-confidence="{{ confidence }}"></div>
+
+</div>
+</div>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main-grid">
+
+<div class="image-panel">
+<h3>Uploaded Dermoscopic Image</h3>
+<img src="{{ img_path }}" alt="Uploaded Image">
+</div>
+
+<div class="info-panel">
+<h3>Case Summary</h3>
+
+<div class="info-grid">
+
+<div class="info-item">
+<span>Model Used</span>
+<span>XHED SCNet Ensemble</span>
+</div>
+
+<div class="info-item">
+<span>Analysis Type</span>
+<span>Image Classification</span>
+</div>
+
+<div class="info-item">
+<span>Architecture</span>
+<span>CNN + Transformer Fusion</span>
+</div>
+
+<div class="info-item">
+<span>Explainability</span>
+<span>Grad-CAM Enabled</span>
+</div>
+
+<div class="info-item">
+<span>Evaluation</span>
+<span>ROC, F1, Precision, Recall</span>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FEATURES -->
+<div class="features-section">
+
+<div class="feature-card">
+<i class="ri-ai-generate"></i>
+Multi-model ensemble for higher diagnostic reliability.
+</div>
+
+<div class="feature-card">
+<i class="ri-shield-check-line"></i>
+Secure, privacy-preserving medical image pipeline.
+</div>
+
+<div class="feature-card">
+<i class="ri-bar-chart-grouped-line"></i>
+Advanced performance evaluation framework.
+</div>
+
+<div class="feature-card">
+<i class="ri-lightbulb-flash-line"></i>
+Clinically interpretable Explainable AI outputs.
+</div>
+
+</div>
+
+<!-- ACTION BUTTONS -->
+<div class="action-panel">
+
+<a href="/explain" class="btn-primary">
+<i class="ri-brain-line"></i> Explainability
+</a>
+
+<a href="/metrics" class="btn-primary">
+<i class="ri-bar-chart-line"></i> Evaluation
+</a>
+
+<a href="/diagnose" class="btn-primary">
+<i class="ri-refresh-line"></i> New Test
+</a>
+
+</div>
+
+</section>
+
+<footer class="simple-footer">
+© 2026 | XHED SCNet — AI Skin Cancer Detection
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const bar = document.querySelector(".conf-fill");
+    const value = bar.getAttribute("data-confidence");
+    bar.style.width = value + "%";
+});
+</script>
+
+</body>
+</html>

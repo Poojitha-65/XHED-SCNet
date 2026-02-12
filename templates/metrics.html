@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<title>Evaluation | XHED</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/main.css">
+
+<style>
+
+/* ============================= */
+/* Layout & Card Improvements   */
+/* (Theme Safe – No Overrides)  */
+/* ============================= */
+
+.section-main{
+    padding:40px 60px;
+}
+
+/* ---------- KPI ROW ---------- */
+.kpi-row{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin:30px 0 40px 0;
+}
+
+.kpi-card{
+    background: var(--card-bg, #ffffff);
+    padding:22px;
+    border-radius:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,0.05);
+    text-align:center;
+    transition:0.25s ease;
+}
+
+.kpi-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.kpi-value{
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:6px;
+}
+
+.kpi-label{
+    font-size:13px;
+    opacity:0.7;
+}
+
+/* ---------- GRID ---------- */
+.metrics-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:35px;
+    margin-top:10px;
+}
+
+/* ---------- CARDS ---------- */
+.metric-card{
+    background: var(--card-bg, #ffffff);
+    padding:28px;
+    border-radius:16px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.06);
+    transition:all 0.25s ease;
+    display:flex;
+    flex-direction:column;
+}
+
+.metric-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 30px rgba(0,0,0,0.08);
+}
+
+.metric-card h3{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:18px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+/* ---------- IMAGE ---------- */
+.metric-card img{
+    width:100%;
+    border-radius:10px;
+    margin-top:10px;
+}
+
+/* ---------- TABLE ---------- */
+.metric-table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    font-size:14px;
+}
+
+.metric-table th{
+    text-align:left;
+    padding:12px;
+    font-weight:600;
+    border-bottom:2px solid rgba(0,0,0,0.08);
+}
+
+.metric-table td{
+    padding:12px;
+    border-bottom:1px solid rgba(0,0,0,0.05);
+}
+
+.metric-table tr:hover{
+    background:rgba(0,0,0,0.02);
+}
+
+/* ---------- PERFORMANCE LIST ---------- */
+.performance-list{
+    list-style:none;
+    padding:0;
+    margin:0;
+}
+
+.performance-list li{
+    padding:10px 0;
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid rgba(0,0,0,0.05);
+    font-size:14px;
+}
+
+.performance-list li span{
+    font-weight:600;
+}
+
+/* ---------- BUTTON SPACING ---------- */
+.action-buttons{
+    margin-top:50px;
+    text-align:center;
+}
+
+.action-buttons a{
+    padding:10px 22px;
+    border-radius:8px;
+    font-weight:500;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<header class="top-nav">
+<div class="nav-left">
+<i class="ri-heart-pulse-fill"></i>
+<span>XHED SCNet</span>
+</div>
+
+<nav class="nav-right">
+<a href="/">Home</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/metrics" class="active">Metrics</a>
+</nav>
+</header>
+
+
+<section class="section-main">
+
+<h2 style="text-align:center">
+<i class="ri-bar-chart-line"></i>
+Model Evaluation
+</h2>
+
+<!-- ================= KPI SUMMARY ================= -->
+
+<div class="kpi-row">
+    <div class="kpi-card">
+        <div class="kpi-value">97.69%</div>
+        <div class="kpi-label">Best Accuracy</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-value">0.98</div>
+        <div class="kpi-label">Precision</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-value">0.97</div>
+        <div class="kpi-label">Recall</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-value">0.995</div>
+        <div class="kpi-label">ROC-AUC</div>
+    </div>
+</div>
+
+<!-- ================= MAIN GRID ================= -->
+
+<div class="metrics-grid">
+
+    <div class="metric-card">
+        <h3><i class="ri-layout-grid-line"></i> Confusion Matrix</h3>
+        <img src="/static/results/cm.png" alt="Confusion Matrix">
+    </div>
+
+    <div class="metric-card">
+        <h3><i class="ri-line-chart-line"></i> ROC Curve</h3>
+        <img src="/static/results/roc.png" alt="ROC Curve">
+    </div>
+
+    <div class="metric-card">
+        <h3><i class="ri-table-line"></i> Model Comparison</h3>
+        <table class="metric-table">
+            <tr>
+                <th>Model</th>
+                <th>Accuracy</th>
+            </tr>
+            <tr><td>CNN</td><td>97.69%</td></tr>
+            <tr><td>ViT</td><td>80.72%</td></tr>
+            <tr><td>CapsNet</td><td>93.00%</td></tr>
+            <tr><td>Ensemble</td><td>97.69%</td></tr>
+        </table>
+    </div>
+
+    <div class="metric-card">
+        <h3><i class="ri-speed-up-line"></i> Performance Metrics</h3>
+        <ul class="performance-list">
+            <li>Precision <span>0.98</span></li>
+            <li>Recall <span>0.97</span></li>
+            <li>F1 Score <span>0.97</span></li>
+            <li>ROC-AUC <span>0.995</span></li>
+        </ul>
+    </div>
+
+</div>
+
+<div class="action-buttons">
+<a href="/dashboard"><i class="ri-arrow-left-line"></i> Back to Dashboard</a>
+</div>
+
+</section>
+
+
+<footer class="simple-footer">
+© 2026 | XHED SCNet
+</footer>
+
+</body>
+</html>
